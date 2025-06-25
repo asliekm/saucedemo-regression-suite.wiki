@@ -1,0 +1,43 @@
+# 🧪 Saucedemo Testautomatisierungs-Framework
+
+Dies ist ein automatisiertes Testframework für die Webanwendung [SauceDemo](https://www.saucedemo.com/), entwickelt nach den Prinzipien des **ISTQB Software Testing Life Cycle**.
+
+Das Ziel ist, sicherzustellen, dass ein Endnutzer den gesamten E-Commerce-Prozess – vom Login bis zum Kaufabschluss – ohne Fehler durchlaufen kann.
+
+---
+
+## 🔁 Testlebenszyklus
+
+### 1. Testplanung (Test Planning)
+
+- Definition der Testziele: End-to-End-Test des Kaufprozesses
+- Auswahl der geeigneten Teststrategie: UI-basierte funktionale Tests mit Selenium und Cucumber
+- Werkzeugauswahl: Java, Selenium WebDriver, Cucumber, Maven, Allure
+
+### 2. Testanalyse (Test Analysis)
+
+- Analyse der Geschäftsprozesse der SauceDemo-Webseite
+- Identifikation kritischer Testobjekte:
+  - Login-Funktionalität
+  - Produktanzeige und Auswahl
+  - Warenkorb
+  - Checkout und Kaufbestätigung
+
+### 3. Testentwurf (Test Design)
+
+- Erstellung von Gherkin-Feature-Dateien zur Definition verständlicher Testszenarien (BDD)
+- Anwendung des Page-Object-Models für die Trennung von Testlogik und Web-Interaktion
+- Entwicklung wiederverwendbarer und wartbarer Steps
+
+### 4. Testimplementierung (Test Implementation)
+
+- Aufbau eines modularen Testframeworks in Java
+- Konfigurationswerte (URLs, Credentials etc.) in `test.properties`
+- Passwörter sind verschlüsselt im `ENC(...)`-Format mittels **Jasypt**, Entschlüsselung via `ENC_KEY`-Umgebungsvariable
+- Tagging von Testszenarien (z. B. `@regression`) zur gezielten Ausführung
+
+### 5. Testausführung (Test Execution)
+
+- Lokale Ausführung mit:
+  ```bash
+  mvn test
